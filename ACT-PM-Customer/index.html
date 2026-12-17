@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACT Service: แผน PM สำหรับลูกค้า Chiller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#0b1620;overflow:hidden}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;background:#fff;overflow:hidden}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none;overflow:hidden}
+#stage section.on{display:block;animation:sfade .5s both}
+@keyframes sfade{from{opacity:0}}
+#hint{position:fixed;right:14px;bottom:10px;font:13px Arial,sans-serif;color:#9db4c4;opacity:0;transition:opacity .3s;pointer-events:none}
+body:hover #hint{opacity:.7}
+section{padding:170px 96px 130px;font-family:'IBM Plex Sans Thai','Sarabun',Arial,sans-serif;line-height:1.4;background:#FFFFFF;color:#0F2942}
+.eyebrow{font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:4px;color:#0E5B61;margin:0 0 14px}
+h1{font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:92px;line-height:1.08;font-weight:700;margin:0;color:#0F2942}
+h2{font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:56px;line-height:1.2;font-weight:700;margin:0 0 30px;color:#0F2942}
+h3{font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:36px;line-height:1.25;font-weight:600;margin:0 0 6px;color:#0F2942}
+.sub{font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:42px;line-height:1.3;font-weight:500;margin:0;color:#0E5B61}
+.body{font-size:28px;line-height:1.45;margin:0;color:#44566A}
+.sm{font-size:26px;line-height:1.45;margin:0;color:#44566A}
+.chip{position:absolute;display:flex;align-items:center;gap:22px;background:#FFFFFF;border-radius:14px;padding:10px 0;left:96px;top:24px}
+.pnl{position:absolute;left:960px;top:0;width:960px;height:1080px;background:#E8F1F5}
+.glow{background:radial-gradient(circle at 55% 50%,#FFFFFF 0%,#E3EEF4 60%,#CFE0EA 100%)}
+.ph0{background:#E8F1F5;border:3px dashed #8FB0C4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.ph0 .tag{font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:24px;letter-spacing:4px;font-weight:600;color:#0E5B61;margin:0 0 10px}
+.ph0 .hint{font-size:30px;line-height:1.4;color:#2C4358;margin:0}
+.row{display:flex;gap:24px}
+.item{display:flex;gap:26px;align-items:flex-start;margin:0 0 38px}
+.nb{width:68px;height:68px;border-radius:34px;background:#0E5B61;color:#FFFFFF;font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.amb{background:#F0A830;color:#0F2942;padding:0 14px;border-radius:8px}
+.band{background:#0E5B61;color:#FFFFFF;border-radius:10px;padding:22px 34px;font-size:30px;font-weight:600;line-height:1.4;margin:24px 0 0}
+.num{font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:72px;line-height:1.1;font-weight:700;color:#0E5B61;margin:0}
+.bar{width:84px;height:6px;background:#F0A830;margin:10px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:28px}
+th{background:#0F2942;color:#FFFFFF;text-align:left;padding:20px 22px;font-weight:600;font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif}
+th.t{background:#0E5B61}
+td{background:#FFFFFF;padding:26px 22px;border-bottom:2px solid #D5E0E8;color:#0F2942}
+td.k{font-weight:600;background:#F2F6F9;color:#0E5B61}
+ul{margin:0;padding-left:30px}
+li{font-size:28px;line-height:1.45;color:#44566A;margin:0 0 6px}
+.card2{border-left:8px solid #0E5B61;background:#F2F6F9;padding:18px 28px;margin:0 0 18px;border-radius:8px}
+.hl{position:absolute;left:96px;top:158px;height:2px;background:#D5E0E8}
+.ft{position:absolute;bottom:44px;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:#6B7C8C}
+
+@keyframes up{from{opacity:0;transform:translateY(36px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes grow{from{opacity:0;transform:translateX(-40px)}}
+section .eyebrow{animation:grow .6s .1s both}
+section h1,section h2{animation:up .7s .25s both}
+section .sub,section .band{animation:up .7s .6s both}
+section .item,section .card2,section .num{animation:up .6s .5s both}
+section table{animation:up .7s .5s both}
+section .ph0{animation:fadein .9s .2s both}
+section .chip{animation:fadein .6s both}
+.ft svg circle[fill="#0B1620"]{fill:#FFFFFF}
+.ft svg circle[fill="#6FD8C6"]{fill:#0E5B61}
+.ft svg line{stroke:#C5D4DE}
+.ft svg circle[stroke]{fill:#FFFFFF;stroke:#9DB4C4}
+</style></head><body><div id="vp"><div id="stage">
+<section id="cover" data-transition="fade">
+<div class="pnl glow" style="left:860px;width:1060px"></div>
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:700px"></div>
+<div style="position:absolute;left:96px;top:250px;width:740px">
+<p class="eyebrow">ACT SERVICE · PREVENTIVE MAINTENANCE</p>
+<h1>PROTECT YOUR PRODUCTION</h1>
+<div style="width:120px;height:8px;background:#F0A830;margin:34px 0 30px"></div>
+<p class="sub">แผนดูแลรักษาเครื่อง Chiller เชิงป้องกัน (PM)</p>
+<p class="body" style="margin-top:22px">บริการดูแลหลังการขายโดยทีมวิศวกรผู้ผลิต<br>บริษัท แอดวานซ์ คูล เทคโนโลยี จำกัด (ACT)</p>
+</div>
+<img src="img/2bb84b8e8d.png" width="230" height="342" alt="Package chiller ขนาดเล็ก" style="position:absolute;left:1390px;top:110px">
+<img src="img/6a3522afa2.png" width="232" height="342" alt="Package chiller ขนาดเล็ก" style="position:absolute;left:1650px;top:110px">
+<img src="img/9b02474446.png" width="300" height="332" alt="Air cooled package chiller" style="position:absolute;left:1560px;top:490px">
+<img src="img/ea5455c830.png" width="560" height="478" alt="Water cooled screw chiller" style="position:absolute;left:900px;top:560px">
+<div class="ft" style="left:96px;width:700px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 1 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M39.6 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M39.6 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="12.0" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+
+<section id="risk" data-transition="fade" style="padding-right:1024px">
+<img src="img/2605012db4.jpg" width="960" height="1080" alt="ช่าง ACT สองคนตรวจเช็กระบบน้ำยาและคอมเพรสเซอร์ของเครื่องทำความเย็นหน้างาน" style="position:absolute;object-fit:cover;object-position:100% 50%;top:2px;left:964px;width:956px;height:1075px;box-sizing:border-box"><p style="position:absolute;left:988px;top:1016px;margin:0;padding:8px 20px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:26px;font-weight:600;border-radius:8px">ช่าง ACT ตรวจเช็กระบบน้ำยาและคอมเพรสเซอร์</p>
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:800px"></div>
+<h2 style="width:800px">ทำไม Chiller ที่ขาด PM เกิน 1 ปีถึงเสี่ยง</h2>
+<div class="item" style="animation-delay:0.55s"><div class="nb">1</div><div><h3>กินไฟพุ่ง <span class="amb">15–30%</span></h3><p class="body">คราบตะกรันและฝุ่นอุดตันแผงระบายความร้อน</p></div></div>
+<div class="item" style="animation-delay:0.73s"><div class="nb">2</div><div><h3>เสี่ยงเครื่องน็อกกะทันหัน</h3><p class="body">แรงดัน High Pressure สูงเกินพิกัด กระทบไลน์ผลิต</p></div></div>
+<div class="item" style="animation-delay:0.91s"><div class="nb">3</div><div><h3>ค่าซ่อมบานปลาย</h3><p class="body">ค่าเปลี่ยนคอมเพรสเซอร์สูงกว่าค่า PM รายปีหลายเท่า</p></div></div>
+<div class="ft" style="left:96px;width:800px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 2 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H12.1" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M67.2 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M67.2 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="39.6" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+
+<section id="compare" data-transition="fade" style="padding-left:880px">
+<img src="img/4eac1f018e.jpg" width="800" height="1080" alt="ช่าง ACT ตรวจเช็กชุดควบคุมหน้างาน" style="position:absolute;left:0;top:0;width:800px;height:1080px;object-fit:cover;object-position:50% 40%">
+<div class="chip" style="left:880px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:880px;width:944px"></div>
+<h2 style="width:1024px;box-sizing:border-box;translate:16px 26px">สัญญา PM รายปี vs รอเสียแล้วค่อยซ่อม</h2>
+<table style="translate:30px 31px">
+<tr><th style="width:29%">หัวข้อ</th><th class="t" style="width:34%">PM รายปี</th><th style="width:37%">รอเสียแล้วซ่อม</th></tr>
+<tr><td class="k">งบประมาณ</td><td>คุมงบได้แน่นอนตลอดปี</td><td>ค่าใช้จ่ายฉุกเฉินบานปลาย</td></tr>
+<tr><td class="k">ความต่อเนื่องการผลิต</td><td>เข้าแก้ไขภายใน 24 ชม. ลดความเสี่ยงไลน์ผลิตหยุด</td><td>เครื่องจักรหยุดกะทันหัน Breakdown&nbsp;</td></tr>
+<tr><td class="k">อายุการใช้งานเครื่อง</td><td>ยืดอายุคอมเพรสเซอร์และอะไหล่หลัก</td><td>เครื่องเสื่อมสภาพไว</td></tr>
+</table>
+<div class="ft" style="left:880px;width:944px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 3 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H39.7" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M94.8 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M94.8 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="67.2" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+
+<section id="scope" data-transition="fade">
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd." style="transform:translate(-22px, 0)"><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:1728px"></div>
+<h2 style="margin-bottom:20px">มาตรฐานงาน PM 12 ขั้นตอน เข้าตรวจทุก 3 เดือน (ปีละ 4 ครั้ง)</h2>
+<div class="row">
+<div style="flex:1"><h3>1. ระบบน้ำยา &amp; แรงดัน</h3><ul><li>เช็กระดับน้ำยา</li><li>จุดรั่วท่อน้ำยา / น้ำมันคอมฯ</li><li>วัดแรงดัน High / Low Side</li><li>ตรวจไดเออร์ / ไซท์กลาส</li></ul><div style="position:relative;margin-top:16px"><img src="img/d7096bdee7.jpg" width="560" height="250" alt="เกจวัดแรงดันน้ำยาบนเครื่อง ACT" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 75%"><p style="position:absolute;left:12px;bottom:12px;margin:0;padding:6px 14px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">วัดแรงดันน้ำยาด้วยเกจ</p></div></div>
+<div style="flex:1"><h3>2. ระบบไฟฟ้า &amp; ปั๊มน้ำ</h3><ul><li>ความแน่นจุดต่อสายไฟ</li><li>วัดกระแสคอมฯ / ปั๊ม / คูลลิ่งทาวเวอร์</li><li>เช็กแรงดันน้ำ</li><li>ตรวจชุดควบคุม / เซนเซอร์</li></ul><div style="position:relative;margin-top:16px"><img src="img/dcee963a52.jpg" width="560" height="390" alt="ช่าง ACT ตรวจเช็กตู้ควบคุมไฟฟ้าและปั๊มน้ำ" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 45%"><p style="position:absolute;left:12px;bottom:12px;margin:0;padding:6px 14px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">ตรวจชุดไฟฟ้าและปั๊มน้ำ</p></div></div>
+<div style="flex:1"><h3>3. ทำความสะอาด &amp; ฉนวน</h3><ul><li>ล้างแผงคอนเดนเซอร์แรงดันสูง</li><li>เป่าคอยล์เย็น</li><li>ทำความสะอาดคอมฯ และฉนวนท่อ</li><li>ตรวจพัดลมและมอเตอร์</li></ul><div style="position:relative;margin-top:16px"><img src="img/37722cdcf0.jpg" width="560" height="300" alt="ช่าง ACT เช็ดทำความสะอาดฉนวนหุ้มท่อ" style="display:block;width:100%;height:300px;object-fit:cover;object-position:50% 45%"><p style="position:absolute;left:12px;bottom:12px;margin:0;padding:6px 14px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">ทำความสะอาดฉนวนหุ้มท่อ</p></div></div>
+</div>
+<p class="band">ส่งมอบ Engineering Report &amp; Checklist สรุปค่าก่อน–หลังทำทุกครั้ง</p>
+<div class="ft" style="left:96px;width:1728px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 4 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H67.3" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M122.4 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M122.4 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="94.8" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+
+<section id="extra" data-transition="fade" style="padding-right:1024px">
+<img src="img/d6708751d7.jpg" width="960" height="536" alt="หน้าจอแสดงผลควบคุมดิจิทัล" style="position:absolute;left:960px;top:0;width:960px;height:536px;object-fit:cover;object-position:50% 35%"><p style="position:absolute;left:984px;top:474px;margin:0;padding:8px 20px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:26px;font-weight:600;border-radius:8px">ชุดควบคุมดิจิทัลของเครื่อง</p>
+<img src="img/528e8fad22.jpg" width="960" height="536" alt="ช่าง ACT ทำความสะอาดภายในหน้าแปลนท่อด้วยฝีแปรง" style="position:absolute;left:960px;top:544px;width:960px;height:536px;object-fit:cover;object-position:50% 38%"><p style="position:absolute;left:984px;top:1018px;margin:0;padding:8px 20px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:26px;font-weight:600;border-radius:8px">ทำความสะอาดภายในท่อและหน้าแปลน</p>
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:800px"></div>
+<h2 style="width:800px;margin-bottom:24px;translate:1px 1px">บริการเสริมดูแลระบบครบวงจร</h2>
+<div class="card2" style="animation-delay:0.55s"><h3>Chiller Health Check</h3><p class="sm">ตรวจวิเคราะห์สุขภาพเครื่องเชิงลึกก่อนวางแผนซ่อมบำรุง</p></div>
+<div class="card2" style="animation-delay:0.73s"><h3>Compressor Overhaul</h3><p class="sm">ซ่อมใหญ่และฟื้นฟูประสิทธิภาพคอมเพรสเซอร์</p></div>
+<div class="card2" style="animation-delay:0.91s"><h3>Smart Control Upgrade</h3><p class="sm">อัปเกรดชุดควบคุมดิจิทัล &amp; ระบบมอนิเตอร์ระยะไกล (BAS) ให้เครื่องรุ่นเก่า</p></div>
+<div class="card2" style="animation-delay:1.09s"><h3>Chemical Descaling</h3><p class="sm">ล้างสารเคมีขจัดตะกรันในระบบท่อและคูลลิ่งทาวเวอร์</p></div>
+<div class="ft" style="left:96px;width:800px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 5 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H94.9" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M150.0 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M150.0 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="122.4" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+
+<section id="renew" data-transition="fade">
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:1728px"></div>
+<h2 style="margin-bottom:34px">เริ่ม PM ได้ ไม่ว่าเครื่องอยู่ในสถานะไหน</h2>
+<div class="row" style="gap:48px"><div class="card2" style="flex:1;margin:0;border-left-color:#0E5B61;padding:44px 48px;min-height:470px"><p style="font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:30px;font-weight:600;letter-spacing:2px;color:#0E5B61;margin:0 0 8px">กลุ่ม A</p><h3 style="margin:0 0 30px;font-size:44px">เครื่องใหม่ที่หมดประกัน ยังไม่เคยมี PM</h3><ul><li style="font-size:34px;margin:0 0 16px">หมดประกัน ค่าซ่อมและอะไหล่คิดตามจริง</li><li style="font-size:34px;margin:0 0 16px">เริ่ม PM ปีที่ 2 รักษาประสิทธิภาพเครื่อง</li><li style="font-size:34px;margin:0 0 16px">ช่วยยืดอายุคอมเพรสเซอร์</li></ul></div><div class="card2" style="flex:1;margin:0;border-left-color:#F0A830;padding:44px 48px;min-height:470px"><p style="font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:30px;font-weight:600;letter-spacing:2px;color:#F0A830;margin:0 0 8px">กลุ่ม B</p><h3 style="margin:0 0 30px;font-size:44px">ลูกค้า PM เดิมที่หมดสัญญา</h3><ul><li style="font-size:34px;margin:0 0 16px">มีประวัติเครื่องเดิมอยู่ในระบบ</li><li style="font-size:34px;margin:0 0 16px">ทีมช่างกลับมาดูแลต่อได้ทันที</li><li style="font-size:34px;margin:0 0 16px">ไม่ต้องเริ่มสำรวจใหม่ตั้งแต่ต้น</li></ul></div></div>
+<p class="band" style="margin-top:40px;font-size:34px">ไม่ว่ากลุ่มไหน เริ่มจากนัดตรวจเช็กสภาพเครื่องเบื้องต้น</p>
+<div class="ft" style="left:96px;width:1728px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 6 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H122.5" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M177.6 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M177.6 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="150.0" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+<section id="report" data-transition="fade">
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:1728px"></div>
+<h2 style="margin-bottom:34px">สิ่งที่คุณได้รับทุกครั้งหลังจบงาน</h2>
+<div class="row" style="gap:56px;align-items:flex-start"><div style="flex:0 0 640px"><div class="item" style="animation-delay:0.55s;margin-bottom:30px"><div class="nb">1</div><div><h3>ค่ากระแสไฟ</h3><p class="body">คอมเพรสเซอร์ ปั๊ม คูลลิ่งทาวเวอร์</p></div></div><div class="item" style="animation-delay:0.73s;margin-bottom:30px"><div class="nb">2</div><div><h3>แรงดันน้ำยา</h3><p class="body">High / Low Side ก่อน–หลังทำ</p></div></div><div class="item" style="animation-delay:0.91s;margin-bottom:30px"><div class="nb">3</div><div><h3>สภาพเครื่อง</h3><p class="body">Checklist 12 ขั้นตอนพร้อมข้อเสนอแนะ</p></div></div><div class="item" style="animation-delay:1.09s;margin-bottom:30px"><div class="nb">4</div><div><h3>ตั้งค่าอุณหภูมิให้เหมาะกับงาน</h3><p class="body">ปรับ Setting ตามจุดประสงค์ของลูกค้า พร้อมสอนวิธีใช้และดูแลเบื้องต้น</p></div></div></div><div style="flex:1;background:#F2F6F9;border:2px solid #D5E0E8;border-radius:14px;padding:30px 36px;margin-top:-6px"><p style="font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:30px;font-weight:700;color:#0F2942;margin:0 0 4px">ENGINEERING REPORT &amp; CHECKLIST</p><p class="sm" style="margin:0 0 18px">ตัวอย่างรูปแบบรายงาน (ช่องค่าตัวเลขเว้นไว้เพื่อแสดงรูปแบบ)</p><table style="font-size:26px"><tr><th style="width:46%">รายการตรวจ</th><th style="width:27%">ก่อนทำ</th><th class="t" style="width:27%">หลังทำ</th></tr><tr><td class="k" style="padding:18px 22px">กระแสคอมเพรสเซอร์ (A)</td><td style="padding:18px 22px">—</td><td style="padding:18px 22px">—</td></tr><tr><td class="k" style="padding:18px 22px">แรงดัน High Side (bar)</td><td style="padding:18px 22px">—</td><td style="padding:18px 22px">—</td></tr><tr><td class="k" style="padding:18px 22px">แรงดัน Low Side (bar)</td><td style="padding:18px 22px">—</td><td style="padding:18px 22px">—</td></tr><tr><td class="k" style="padding:18px 22px">ระดับน้ำยา</td><td style="padding:18px 22px">—</td><td style="padding:18px 22px">—</td></tr><tr><td class="k" style="padding:18px 22px">สภาพเครื่อง / ฉนวน</td><td style="padding:18px 22px">—</td><td style="padding:18px 22px">—</td></tr><tr><td style="padding:18px 22px; color:#0e5b61; background:#f2f6f9; font-weight:600">อื่นๆ&nbsp;เพิ่มเติม</td><td style="padding:18px 22px; color:#0f2942; background:#ffffff">—</td><td style="padding:18px 22px; color:#0f2942; background:#ffffff">—</td></tr></table></div></div>
+<div class="ft" style="left:96px;width:1728px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 7 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H150.1" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M205.2 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M205.2 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="177.6" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+<section id="gallery" data-transition="fade">
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:1728px"></div>
+<h2 style="margin-bottom:0">ตัวอย่างงานหน้างานจริงของทีม ACT</h2>
+<img src="img/5ed116ed58.jpg" width="552" height="336" alt="ช่าง ACT ทำงานหน้าตู้คอนเดนซิ่งยูนิตที่เปิดฝา" style="position:absolute;left:96px;top:290px;width:552px;height:336px;object-fit:cover;object-position:50% 40%;border-radius:10px"><p style="position:absolute;left:108px;top:574px;margin:0;padding:6px 16px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">ช่าง ACT ปฏิบัติงานที่ชุดคอนเดนซิ่งยูนิต</p>
+<img src="img/054fada4b6.jpg" width="552" height="336" alt="ภายในยูนิตเห็นกล่องควบคุมและคอมเพรสเซอร์" style="position:absolute;left:684px;top:290px;width:552px;height:336px;object-fit:cover;object-position:50% 40%;border-radius:10px"><p style="position:absolute;left:696px;top:574px;margin:0;padding:6px 16px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">ชุดควบคุมและคอมเพรสเซอร์</p>
+<img src="img/a823248b33.jpg" width="552" height="336" alt="เพรสเชอร์สวิตช์ Danfoss ของระบบน้ำยา" style="position:absolute;left:1272px;top:290px;width:552px;height:336px;object-fit:cover;object-position:50% 45%;border-radius:10px"><p style="position:absolute;left:1284px;top:574px;margin:0;padding:6px 16px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">เพรสเชอร์สวิตช์</p>
+<img src="img/c33440ab18.jpg" width="552" height="336" alt="ไซท์กลาสบนท่อทองแดง" style="position:absolute;left:96px;top:650px;width:552px;height:336px;object-fit:cover;object-position:50% 45%;border-radius:10px"><p style="position:absolute;left:108px;top:934px;margin:0;padding:6px 16px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">ไซท์กลาสตรวจสภาพน้ำยา</p>
+<img src="img/0a1013f46a.jpg" width="552" height="336" alt="แผงคอยล์ครีบอลูมิเนียมภายในเครื่อง" style="position:absolute;left:684px;top:650px;width:552px;height:336px;object-fit:cover;object-position:50% 50%;border-radius:10px"><p style="position:absolute;left:696px;top:934px;margin:0;padding:6px 16px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">แผงคอยล์เย็นภายใน</p>
+<img src="img/776b2f7afd.jpg" width="552" height="336" alt="ช่างเติมน้ำมันที่คอมเพรสเซอร์" style="position:absolute;left:1272px;top:650px;width:552px;height:336px;object-fit:cover;object-position:50% 35%;border-radius:10px"><p style="position:absolute;left:1284px;top:934px;margin:0;padding:6px 16px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:24px;font-weight:600;border-radius:8px">งานน้ำมันคอมเพรสเซอร์</p>
+<div class="ft" style="width:1728px;left:50%;transform:translateX(-50%)"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 8 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H177.7" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M232.8 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M232.8 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="205.2" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+<section id="why" data-transition="fade" style="padding-right:1024px">
+<div class="chip" style="left:96px" id="e2-6x92k9"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:800px" id="e3-6x92k9"></div>
+<h2 style="width:800px;margin-bottom:34px">ทำไมต้องให้เจ้าของแบรนด์ดูแลเครื่องของคุณเอง</h2>
+<div class="row" style="gap:40px;margin-bottom:34px">
+<div style="flex:1"><p class="num" style="animation-delay:0.55s">&gt; 40 ปี</p><div class="bar"></div><p class="sm" style="width:401px;transform:translate(-20px, 0);box-sizing:border-box">ประสบการณ์ผู้ผลิตและออกแบบ Chiller อุตสาหกรรม (ก่อตั้งปี 1980)</p></div>
+<div style="flex:1"><p class="num" style="animation-delay:0.73s">&lt; 24 ชม.</p><div class="bar"></div><p class="sm">เข้าหน้างานแก้ไขด่วน กทม.-ปริมณฑล (48 ชม. ต่างจังหวัด)</p></div>
+</div>
+<div class="row" style="gap:40px">
+<div style="flex:1"><p class="num" style="animation-delay:0.91s">อะไหล่แท้</p><div class="bar"></div><p class="sm">จากผู้ผลิตโดยตรง มีให้บริการทั้งรุ่นเก่าและปัจจุบัน คุณภาพสูงมีการรับประกันอะไหล่หลังการขาย</p></div>
+<div style="flex:1"><p class="num" style="animation-delay:1.09s">เทรนตรง</p><div class="bar"></div><p class="sm" style="width:381px;box-sizing:border-box">ทีมช่างผ่านการเทรนนิ่งตรง&nbsp;<br>ทำงานอย่างรวดเร็วและมีประสิทธิภาพ&nbsp;<br>รู้ลึกโครงสร้างและสเปกเครื่อง ACT&nbsp;</p></div>
+</div>
+<div class="ft" style="left:96px;width:800px" id="e5-6x92k9"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 9 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H205.3" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M260.4 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M260.4 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="232.8" cy="14" r="10" fill="#F0A830"/></svg></div>
+<img src="img/3c9b70cc48.webp" id="a698f7af" width="960" height="546" alt="ทีมช่าง ACT สวมหมวกเซฟตี้หน้างาน" style="position:absolute;left:960px;top:534px;width:960px;height:546px;object-fit:cover;object-position:50% 70%">
+<img src="img/45c627dfea.jpg" id="d2169a1a" width="960" height="526" alt="ช่าง ACT กำลังซ่อมท่อบนดาดฟ้า" style="position:absolute;left:960px;top:0;width:960px;height:526px;object-fit:cover;object-position:50% 45%">
+</section>
+
+<section id="network" data-transition="fade">
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:1728px"></div>
+<h2 style="margin-bottom:22px">แผนที่ออฟฟิศ ACT Service</h2>
+<div class="row" style="gap:24px">
+<div class="card2" style="flex:1.7;margin:0"><h3>ที่อยู่</h3><p class="sm">300/3 ซอยลาดพร้าว 107 แขวงคลองจั่น เขตบางกะปิ กรุงเทพมหานคร 10240</p></div>
+<div class="card2" style="flex:1;margin:0"><h3>โทร</h3><p class="sm">02-187-0661, 089-784-5656</p></div>
+<div class="card2" style="flex:1;margin:0"><h3>Email</h3><p class="sm">info@advance-cool.com</p></div>
+</div>
+<div style="position:absolute;left:380px;top:500px;width:1160px;height:480px;background:#FFFFFF;border-radius:14px"></div>
+<img src="img/d1b24387cb.png" width="1100" height="446" alt="แผนที่ออฟฟิศ ACT ซอยลาดพร้าว 107" style="position:absolute;object-fit:contain;top:434px;left:168px;width:1510px;height:612px;box-sizing:border-box">
+<div class="ft" style="left:96px;width:1728px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 10 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H232.9" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M288.0 14H288.1" stroke="#9DB4C4" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><path d="M288.0 14H288.1" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="260.4" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+
+<section id="cta" style="padding-right:1024px">
+<img src="img/a63457de49.jpg" width="960" height="1080" alt="วิศวกร ACT สวมหมวกเซฟตี้ตรวจสภาพเครื่อง Chiller หน้างาน" style="position:absolute;left:960px;top:0;width:960px;height:1080px;object-fit:cover;object-position:50% 50%"><p style="position:absolute;left:984px;top:1016px;margin:0;padding:8px 20px;background:rgba(15,41,66,.88);color:#FFFFFF;font-size:26px;font-weight:600;border-radius:8px">วิศวกรตรวจสภาพเครื่องหน้างาน</p>
+<div class="chip" style="left:96px"><img src="img/d6584cef0d.png" width="130" height="99" alt="โลโก้ ACT"><div style="display:flex;flex-direction:column;gap:8px"><img src="img/c70074e8ea.png" width="470" height="37" alt="Advance Cool Technology Co., Ltd."><img src="img/4fcdace45d.png" width="236" height="46" alt="The Chiller Expert"></div></div><div class="hl" style="left:96px;width:800px"></div>
+<h2 style="width:800px;margin-bottom:24px">เริ่มจากนัดตรวจเช็กสภาพเครื่องเบื้องต้น</h2>
+<div style="background:#F0A830;color:#0F2942;border-radius:12px;padding:22px 30px;margin-bottom:30px"><p style="font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:36px;font-weight:700;margin:0;line-height:1.3">นัดตรวจเช็กสภาพเครื่อง</p><p style="font-size:26px;margin:4px 0 0;line-height:1.4;color:#0B1620">ตรวจสภาพและการทำงานเบื้องต้น พร้อมประเมินงบ PM ประจำปี</p></div>
+<p class="body" style="color:#0F2942;margin-bottom:8px">1&nbsp; แจ้งความสนใจ และนัดวันเข้าตรวจ</p>
+<p class="body" style="color:#0F2942;margin-bottom:8px">2&nbsp; วิศวกรเข้าตรวจสภาพเครื่องหน้างาน</p>
+<p class="body" style="color:#0F2942;margin-bottom:30px">3&nbsp; รับผลตรวจและข้อเสนอ PM รายปี</p>
+<p style="font-family:'Prompt','IBM Plex Sans Thai',Arial,sans-serif;font-size:34px;font-weight:600;color:#0E5B61;margin:0">นพดล จำปาทอง (แดน)&nbsp;<br>Sales Engineer Service</p>
+<p class="sm" style="color:#44566A">โทร 095-372-7586 · LINE noppadon147<br>Email noppadon@advance-cool.com</p>
+<div class="ft" style="left:96px;width:800px"><span>ACT CHILLER SERVICE · PM</span><svg aria-label="ความคืบหน้าสไลด์ 11 จาก 11" width="300" height="28" viewBox="0 0 300 28"><line x1="12" y1="14" x2="288" y2="14" stroke="#25404F" stroke-width="2"/><path d="M12 14H260.5" stroke="#0E5B61" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 27.60" fill="none"/><circle cx="288.0" cy="14" r="10" fill="#F0A830"/></svg></div>
+</section>
+</div></div>
+<div id="hint">← → เลื่อนหน้า · F เต็มจอ</div>
+<script>
+(function(){
+var st=document.getElementById('stage'),S=[].slice.call(st.children),n=S.length,cur=0;
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';}
+function go(i){i=Math.max(0,Math.min(n-1,i));S.forEach(function(s,j){s.classList.toggle('on',j===i)});cur=i;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',function(e){
+ var k=e.key;
+ if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){go(cur+1);e.preventDefault()}
+ else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){go(cur-1);e.preventDefault()}
+ else if(k==='Home')go(0);else if(k==='End')go(n-1);
+ else if(k==='f'||k==='F'){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen();}
+});
+document.getElementById('vp').addEventListener('click',function(e){go(e.clientX/innerWidth<0.25?cur-1:cur+1)});
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)go(d<0?cur+1:cur-1)});
+var h=parseInt(location.hash.slice(1),10);go(h>0?h-1:0);
+})();
+</script></body></html>
